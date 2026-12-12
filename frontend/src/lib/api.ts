@@ -2,6 +2,7 @@ import type {
   AnalyzeRequest, AnalyzeResponse,
   DatasetResponse, SimulateResponse,
   InterventionResponse, ResultsData,
+  ClassroomView, BandsResponse, PracticeQuestion, PracticeAnswer, SweepResponse,
 } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -54,4 +55,58 @@ export const api = {
     }),
 
   results: () => request<ResultsData>("/api/results"),
+
+  classroom: {
+    get: (classId: string) =>
+      request<ClassroomView>(`/api/classroom/${encodeURIComponent(classId)}`),
+
+    seed: (classId: string, name?: string) =>
+      request<ClassroomView>(`/api/classroom/${encodeURIComponent(classId)}/seed`, {
+        method: "POST",
+        body: JSON.stringify(name ? { name } : {}),
+      }),
+
+    addStudent: (classId: string, name: string) =>
+      request<ClassroomView>(`/api/classroom/${encodeURIComponent(classId)}/students`, {
+        method: "POST",
+        body: JSON.stringify({ name }),
+      }),
+
+    submitTurn: (classId: string, body: {
+      student_id:       string;
+      teacher_prompt:   string;
+      student_response: string;
+      response_latency: number;
+    }) =>
+      request<ClassroomView>(`/api/classroom/${encodeURIComponent(classId)}/turn`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+
+    reset: (classId: string) =>
+      request<{ class_id: string; cleared: boolean }>(
+        `/api/classroom/${encodeURIComponent(classId)}`, { method: "DELETE" }),
+  },
+
+  practice: {
+    bands: () => request<BandsResponse>("/api/practice/bands"),
+
+    question: (band: string, exclude?: string) => {
+      const q = new URLSearchParams({ band });
+      if (exclude) q.set("exclude", exclude);
+      return request<PracticeQuestion>(`/api/practice/question?${q}`);
+    },
+
+    answer: (body: {
+      teacher_prompt: string; student_response: string; response_latency: number;
+    }) => request<PracticeAnswer>("/api/practice/answer", {
+      method: "POST", body: JSON.stringify(body),
+    }),
+
+    sweep: (body: {
+      teacher_prompt: string; student_response: string; response_latency?: number;
+    }) => request<SweepResponse>("/api/practice/sweep", {
+      method: "POST", body: JSON.stringify(body),
+    }),
+  },
 };

@@ -20,6 +20,12 @@ class FeatureScoresOut(BaseModel):
     topic_shift_score: float
     engagement_score:  float
     latency_score:     float
+    # The extractor has returned these three since the impulsivity and latency
+    # blind-spot fixes, but they were absent from this model, so Pydantic
+    # dropped them and no client could ever see them.
+    repetition_score:   float = 0.0
+    completeness_score: float = 1.0
+    prematurity_score:  float = 0.0
 
 
 class AnalyzeResponse(BaseModel):
@@ -72,4 +78,23 @@ async def analyze(req: AnalyzeRequest):
 
 @router.get("/health")
 async def health():
-    return {"status": "ok", "service": "ADHD-BAS API"}
+    """
+    Report whether the sentence-transformer is actually loaded.
+
+    `signal_extractor._load_model` degrades to a word-overlap similarity when the
+    model cannot be loaded, and only logs a warning. That fallback is a poor
+    substitute: a correct answer that paraphrases rather than repeats the
+    question scores topic_shift near 1.0 and is classified Distracted. Silent
+    degradation to it would make every published figure wrong, so the mode is
+    surfaced here rather than left in the logs.
+    """
+    from agents.signal_extractor import _load_model
+
+    embeddings_active = _load_model() is not None
+    return {
+        "status": "ok",
+        "service": "ADHD-BAS API",
+        "embedding_model": "all-MiniLM-L6-v2" if embeddings_active else None,
+        "similarity_mode": "sentence-transformer" if embeddings_active else "word-overlap-fallback",
+        "degraded": not embeddings_active,
+    }
