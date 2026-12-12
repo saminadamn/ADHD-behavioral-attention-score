@@ -54,6 +54,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Plants need sunlight, water and air to grow. They also need soil for food.", "latency": 6.5},
             {"kind": "drifting", "text": "My mother has plants at home. Yesterday we went to the market and I got a kite.", "latency": 16.0},
             {"kind": "rushed", "text": "Water!", "latency": 0.6},
+            {"kind": "repetitive", "text": "Plants need water and water and sun and water and sun to grow up.", "latency": 5.2},
+            {"kind": "incomplete", "text": "Plants need sunlight and water and also they need the", "latency": 8.0},
         ],
     },
     {
@@ -63,6 +65,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Six times seven is forty-two.", "latency": 3.1},
             {"kind": "drifting", "text": "Um, is it nearly lunch time? I forgot my tiffin box today.", "latency": 14.0},
             {"kind": "rushed", "text": "42", "latency": 0.5},
+            {"kind": "repetitive", "text": "Seven seven seven times six six is forty two forty two.", "latency": 4.4},
+            {"kind": "incomplete", "text": "Six sevens are, let me think, six sevens are forty and", "latency": 9.5},
         ],
     },
     {
@@ -72,6 +76,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "A noun is a naming word. It names a person, a place, an animal or a thing.", "latency": 7.0},
             {"kind": "drifting", "text": "A noun is a... sorry, someone is knocking on the door, I can't hear properly.", "latency": 17.5},
             {"kind": "rushed", "text": "name name name word", "latency": 0.8},
+            {"kind": "repetitive", "text": "A noun is a name, a naming name, a name word, a naming word.", "latency": 5.0},
+            {"kind": "incomplete", "text": "A noun is a word that names a person or a place or the", "latency": 8.4},
         ],
     },
     # ── middle ───────────────────────────────────────────────────────
@@ -82,6 +88,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Plants take in carbon dioxide and water, and use energy from sunlight to turn them into glucose and oxygen. It happens in the chloroplasts of the leaf.", "latency": 9.4},
             {"kind": "drifting", "text": "So photosynthesis is about leaves and... wait, is that a bird outside the window? Sorry, what was the question again?", "latency": 19.0},
             {"kind": "rushed", "text": "Plants make food from the sun and", "latency": 1.1},
+            {"kind": "repetitive", "text": "Plants make food, they make food from sunlight, sunlight makes the food, and the food is made in the leaf.", "latency": 8.0},
+            {"kind": "incomplete", "text": "Photosynthesis is when the plant takes in carbon dioxide and water and then it uses the", "latency": 11.0},
         ],
     },
     {
@@ -91,6 +99,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Twenty-five percent of 400 is 100 rupees, so the discount is 100. The final price is 400 minus 100, which is 300 rupees.", "latency": 11.0},
             {"kind": "drifting", "text": "My uncle has a clothes shop in the market. He sells shirts too. Discounts are always during festival time.", "latency": 18.5},
             {"kind": "rushed", "text": "300!", "latency": 0.7},
+            {"kind": "repetitive", "text": "Twenty five percent off, so off twenty five percent, which is off a hundred, a hundred off.", "latency": 7.2},
+            {"kind": "incomplete", "text": "Twenty five percent of four hundred is one hundred, so you subtract that from the", "latency": 10.5},
         ],
     },
     {
@@ -100,6 +110,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Rivers gave people drinking water and water for their crops. The soil near rivers was fertile, so farming was easier, and rivers were also used for travel and trade.", "latency": 10.2},
             {"kind": "drifting", "text": "Rivers, yes. We went to the Subarnarekha last summer with my cousins and it was really hot that day.", "latency": 17.0},
             {"kind": "rushed", "text": "For water because", "latency": 0.9},
+            {"kind": "repetitive", "text": "For water, because water, people need water, rivers have water, so water.", "latency": 6.8},
+            {"kind": "incomplete", "text": "Rivers gave them water for drinking and for crops, and the soil near the river was", "latency": 11.5},
         ],
     },
     # ── senior ───────────────────────────────────────────────────────
@@ -110,6 +122,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "At the highest point the velocity is zero, because the ball has stopped rising and has not yet started falling. The acceleration is still 9.8 metres per second squared downward, because gravity acts on the ball continuously regardless of its velocity. They differ because velocity describes motion and acceleration describes the change in motion.", "latency": 14.5},
             {"kind": "drifting", "text": "So the ball goes up and comes down, and gravity is involved, which reminds me of the cricket match yesterday where the catch was dropped.", "latency": 20.0},
             {"kind": "rushed", "text": "Zero and 9.8!", "latency": 0.8},
+            {"kind": "repetitive", "text": "Velocity is zero, zero velocity, and acceleration is gravity, gravity is the acceleration, so gravity.", "latency": 9.0},
+            {"kind": "incomplete", "text": "At the top the velocity is zero because it stops for an instant, but the acceleration is still", "latency": 13.0},
         ],
     },
     {
@@ -119,6 +133,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Both contribute, but agricultural use is arguably larger in volume, since a majority of antibiotics produced are used in livestock rather than human medicine. Over-prescription matters because it acts directly on human-associated bacteria. The stronger evidence is resistance appearing in farm workers before the wider population, which points to agricultural exposure as an entry route.", "latency": 17.0},
             {"kind": "drifting", "text": "Antibiotics, right. I had a course of them last year when I had a throat infection and I remember the tablets were really bitter.", "latency": 21.0},
             {"kind": "rushed", "text": "Over-prescription obviously", "latency": 0.9},
+            {"kind": "repetitive", "text": "Agriculture, mostly agriculture, because agriculture uses antibiotics, lots of antibiotics in agriculture.", "latency": 10.0},
+            {"kind": "incomplete", "text": "Both matter, but agricultural use is larger in volume because most antibiotics produced are given to", "latency": 14.0},
         ],
     },
     {
@@ -128,6 +144,8 @@ QUESTIONS: list[dict] = [
             {"kind": "on_task", "text": "Higher rates make borrowing more expensive, so households and firms borrow less. Lower borrowing reduces investment, which slows production and can reduce hiring, so employment falls. The conflict is that the same mechanism that cools inflation also cools growth, so the policy trades one problem for another.", "latency": 16.0},
             {"kind": "drifting", "text": "Interest rates are set by the central bank. My father was talking about a home loan last week and the rates had gone up.", "latency": 19.5},
             {"kind": "rushed", "text": "Borrowing falls and", "latency": 1.0},
+            {"kind": "repetitive", "text": "Borrowing falls, falls a lot, investment falls, and employment falls, everything falls because rates rose.", "latency": 11.0},
+            {"kind": "incomplete", "text": "Higher rates make borrowing dearer, so firms invest less, and when investment slows employment tends to", "latency": 15.0},
         ],
     },
 ]

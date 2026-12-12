@@ -182,7 +182,27 @@ def main() -> int:
             "prompt": q["prompt"], "options": opts,
         })
 
+    # Ship the chaining rules with the data. The static page runs a five-turn
+    # quiz, and the reward for a turn depends on the previous state, so it
+    # cannot reuse the single-turn rewards computed above. Reading the real
+    # constants here keeps the page's arithmetic identical to the engine's
+    # instead of a copy that drifts.
+    from agents.reward_modeler import _REWARD, _MIN_CLASSIFIER_CONFIDENCE
+    from agents.bas_tracker import BAS_INITIAL, BAS_MIN, BAS_MAX, MA_WINDOW
+
+    engine_rules = {
+        "reward_matrix": {(k or "START"): v for k, v in _REWARD.items()},
+        "min_confidence": _MIN_CLASSIFIER_CONFIDENCE,
+        "bas_initial": BAS_INITIAL,
+        "bas_min": BAS_MIN,
+        "bas_max": BAS_MAX,
+        "ma_window": MA_WINDOW,
+        # intervention_generator.get_tier, highest cut first
+        "tiers": [[75, "SUSTAIN"], [50, "ENCOURAGE"], [25, "SIMPLIFY"], [None, "BREAK"]],
+    }
+
     payload = {
+        "engine_rules": engine_rules,
         "meta": {
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "engine": "ADHD-behavioral-attention-score",
