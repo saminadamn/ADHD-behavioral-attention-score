@@ -66,6 +66,7 @@ from api.routes.phenotype    import router as phenotype_router
 from api.routes.intervention import router as intervention_router
 from api.routes.classroom    import router as classroom_router
 from api.routes.practice     import router as practice_router
+from api.routes.speech       import router as speech_router
 
 app.include_router(analysis_router)
 app.include_router(dataset_router)
@@ -73,6 +74,7 @@ app.include_router(phenotype_router)
 app.include_router(intervention_router)
 app.include_router(classroom_router)
 app.include_router(practice_router)
+app.include_router(speech_router)
 
 
 @app.get("/")
